@@ -1,2 +1,5 @@
 <Solution>
+  <Folder Name="/src/">
+    <Project Path="src/Sellow.Api/Sellow.Api.csproj" />
+  </Folder>
 </Solution>
