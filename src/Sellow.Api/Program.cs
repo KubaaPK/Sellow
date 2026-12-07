@@ -1,18 +1,10 @@
-using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Sellow.Api.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
-
-builder.Services .AddHealthChecks();
+builder.AddApiInfrastructure();
 
 var app = builder.Build();
-
-app.UseHttpsRedirection();
-
-app.MapGet("/", () => Results.Ok(new { service = "Sellow.Api" }));
-
-app.MapHealthChecks("/health/live", new HealthCheckOptions
-{
-    Predicate = _ => false
-});
+app.UseApiInfrastructure();
+app.MapApiEndpoints();
 
 app.Run();
