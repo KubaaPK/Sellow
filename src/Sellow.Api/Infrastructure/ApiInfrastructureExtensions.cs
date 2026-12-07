@@ -1,6 +1,7 @@
 ﻿using System.Diagnostics;
 using Asp.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
+using Scalar.AspNetCore;
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Json;
@@ -41,7 +42,14 @@ internal static class ApiInfrastructureExtensions
             };
         });
 
-        builder.Services.AddApiVersioning(options => { options.ApiVersionReader = new UrlSegmentApiVersionReader(); });
+        builder.Services
+            .AddApiVersioning(options => { options.ApiVersionReader = new UrlSegmentApiVersionReader(); })
+            .AddApiExplorer(options =>
+            {
+                options.GroupNameFormat = "'v'VVV";
+                options.SubstituteApiVersionInUrl = true;
+            })
+            .AddOpenApi();
 
         return builder;
     }
@@ -64,13 +72,20 @@ internal static class ApiInfrastructureExtensions
             .MapGroup("/api/v{version:apiVersion}")
             .HasApiVersion(1.0);
 
-        apiV1.MapGet("/info", () => Results.Ok(new { service = "Sellow.Api" }));
+        apiV1.MapGet("/info", () => TypedResults.Ok(new { service = "Sellow.Api" }));
 
         app.MapHealthChecks("/health/live", new HealthCheckOptions
         {
             Predicate = _ => false
         });
+
+        if (app.Environment.IsDevelopment())
+        {
+            app.MapOpenApi().WithDocumentPerVersion();
+            app.MapScalarApiReference(options => options.AddDocument("v1", "Sellow API v1"));
+        }
     }
+
 
     private static string GetTraceId(HttpContext context) =>
         Activity.Current?.TraceId.ToString() ?? context.TraceIdentifier;
