@@ -1,4 +1,5 @@
 ﻿using System.Diagnostics;
+using Asp.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Serilog;
 using Serilog.Events;
@@ -40,6 +41,8 @@ internal static class ApiInfrastructureExtensions
             };
         });
 
+        builder.Services.AddApiVersioning(options => { options.ApiVersionReader = new UrlSegmentApiVersionReader(); });
+
         return builder;
     }
 
@@ -56,7 +59,12 @@ internal static class ApiInfrastructureExtensions
 
     internal static void MapApiEndpoints(this WebApplication app)
     {
-        app.MapGet("/", () => Results.Ok(new { services = "Sellow.Api" }));
+        var apiV1 = app.NewVersionedApi()
+            .ReportApiVersions()
+            .MapGroup("/api/v{version:apiVersion}")
+            .HasApiVersion(1.0);
+
+        apiV1.MapGet("/info", () => Results.Ok(new { service = "Sellow.Api" }));
 
         app.MapHealthChecks("/health/live", new HealthCheckOptions
         {
