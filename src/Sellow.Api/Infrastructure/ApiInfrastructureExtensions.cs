@@ -51,6 +51,8 @@ internal static class ApiInfrastructureExtensions
             })
             .AddOpenApi();
 
+        builder.AddFirebaseAuthentication();
+
         return builder;
     }
 
@@ -61,6 +63,9 @@ internal static class ApiInfrastructureExtensions
 
         app.UseExceptionHandler();
         app.UseStatusCodePages();
+
+        app.UseAuthentication();
+        app.UseAuthorization();
 
         return app;
     }
@@ -83,6 +88,10 @@ internal static class ApiInfrastructureExtensions
         {
             app.MapOpenApi().WithDocumentPerVersion();
             app.MapScalarApiReference(options => options.AddDocument("v1", "Sellow API v1"));
+
+            apiV1
+                .MapGet("/auth/check", TypedResults.NoContent)
+                .RequireAuthorization();
         }
     }
 
