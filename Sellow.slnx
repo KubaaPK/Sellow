@@ -9,4 +9,8 @@
   <Folder Name="/tests/">
     <Project Path="tests/Sellow.Api.IntegrationTests/Sellow.Api.IntegrationTests.csproj" />
   </Folder>
+  <Folder Name="/tests/Modules/" />
+  <Folder Name="/tests/Modules/Users/">
+    <Project Path="tests/Modules/Users/Sellow.Modules.Users.IntegrationTests/Sellow.Modules.Users.IntegrationTests.csproj" />
+  </Folder>
 </Solution>
