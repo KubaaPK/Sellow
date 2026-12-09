@@ -1,7 +1,9 @@
 using Sellow.Api.Infrastructure;
 
 var builder = WebApplication.CreateBuilder(args);
-builder.AddApiInfrastructure();
+builder
+    .AddApiInfrastructure()
+    .AddModules();
 
 var app = builder.Build();
 app.UseApiInfrastructure();

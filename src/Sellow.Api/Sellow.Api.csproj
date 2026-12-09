@@ -4,14 +4,23 @@
     <TargetFramework>net10.0</TargetFramework>
     <Nullable>enable</Nullable>
     <ImplicitUsings>enable</ImplicitUsings>
+    <UserSecretsId>5d750e1a-92e5-470d-990f-d6e78e5cdfd8</UserSecretsId>
   </PropertyGroup>
 
   <ItemGroup>
     <PackageReference Include="Asp.Versioning.Http" Version="10.2.3"/>
     <PackageReference Include="Asp.Versioning.OpenApi" Version="10.2.3"/>
     <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="10.0.12"/>
+    <PackageReference Include="Microsoft.EntityFrameworkCore.Design" Version="10.0.16">
+      <PrivateAssets>all</PrivateAssets>
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+    </PackageReference>
     <PackageReference Include="Scalar.AspNetCore" Version="3.4.3"/>
     <PackageReference Include="Serilog.AspNetCore" Version="10.0.0"/>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Modules\Users\Sellow.Modules.Users\Sellow.Modules.Users.csproj"/>
   </ItemGroup>
 
 </Project>
