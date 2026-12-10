@@ -17,5 +17,6 @@
 
   <ItemGroup>
     <InternalsVisibleTo Include="Sellow.Api"/>
+    <InternalsVisibleTo Include="Sellow.Modules.Users.IntegrationTests"/>
   </ItemGroup>
 </Project>
