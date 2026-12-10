@@ -2,7 +2,6 @@
 using Microsoft.AspNetCore.Builder;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Routing;
-using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 using Microsoft.Extensions.DependencyInjection.Extensions;
 using Sellow.Modules.Users.Features;
@@ -12,10 +11,10 @@ namespace Sellow.Modules.Users;
 
 internal static class UsersModule
 {
-    public static IServiceCollection AddUsersModule(this IServiceCollection services, IConfiguration configuration)
+    public static IServiceCollection AddUsersModule(this IServiceCollection services)
     {
         services
-            .AddPersistence(configuration.GetConnectionString("Sellow"))
+            .AddPersistence()
             .AddScoped<IValidator<CreateProfile.Request>, CreateProfile.RequestValidator>()
             .TryAddSingleton(TimeProvider.System);
 
