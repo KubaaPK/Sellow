@@ -60,19 +60,19 @@ internal sealed class User
             UserRole.User);
     }
 
+    internal static bool IsValidUsername(string? username)
+    {
+        var trimmed = username?.Trim();
+
+        return trimmed is { Length: >= MinUsernameLength and <= MaxUsernameLength } &&
+               trimmed.All(x => char.IsAsciiLetterOrDigit(x) || x == '_');
+    }
+
     private static string NormalizeUsername(string username)
     {
-        var trimmed = Normalize(username, MaxUsernameLength, nameof(username));
-
-        if (trimmed.Length < MinUsernameLength ||
-            trimmed.Any(character => !char.IsAsciiLetterOrDigit(character) && character != '_'))
-        {
-            throw new ArgumentException(
-                $"Username must contain {MinUsernameLength} to {MaxUsernameLength} ASCII letters, digits, or underscores.",
-                nameof(username));
-        }
-
-        return trimmed.ToLowerInvariant();
+        return !IsValidUsername(username)
+            ? throw new ArgumentException("Invalid username.", nameof(username))
+            : username.Trim().ToLowerInvariant();
     }
 
     private static string Normalize(

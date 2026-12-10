@@ -10,9 +10,12 @@ namespace Sellow.Modules.Users.Features;
 
 internal static class GetMyProfile
 {
+    internal const string RouteName = "Users.GetMyProfile";
+
     internal static void MapEndpoint(RouteGroupBuilder users)
         => users
             .MapGet("/me", Handle)
+            .WithName(RouteName)
             .ProducesProblem(StatusCodes.Status401Unauthorized)
             .ProducesProblem(StatusCodes.Status404NotFound);
 
