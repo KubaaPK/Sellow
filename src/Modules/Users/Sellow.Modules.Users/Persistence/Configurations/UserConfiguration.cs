@@ -6,6 +6,9 @@ namespace Sellow.Modules.Users.Persistence.Configurations;
 
 internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
 {
+    internal const string ExternalUidIndex = "ux_users_external_uid";
+    internal const string UsernameIndex = "ux_users_username";
+
     public void Configure(EntityTypeBuilder<User> builder)
     {
         builder.ToTable("users");
@@ -48,11 +51,11 @@ internal sealed class UserConfiguration : IEntityTypeConfiguration<User>
         builder
             .HasIndex(x => x.ExternalUid)
             .IsUnique()
-            .HasDatabaseName("ux_users_external_uid");
+            .HasDatabaseName(ExternalUidIndex);
 
         builder
             .HasIndex(x => x.Username)
             .IsUnique()
-            .HasDatabaseName("ux_users_username");
+            .HasDatabaseName(UsernameIndex);
     }
 }

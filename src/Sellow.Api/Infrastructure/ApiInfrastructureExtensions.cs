@@ -2,6 +2,7 @@
 using Asp.Versioning;
 using Microsoft.AspNetCore.Diagnostics.HealthChecks;
 using Scalar.AspNetCore;
+using Sellow.Modules.Users;
 using Serilog;
 using Serilog.Events;
 using Serilog.Formatting.Json;
@@ -83,6 +84,8 @@ internal static class ApiInfrastructureExtensions
         {
             Predicate = _ => false
         });
+
+        apiV1.MapUsersModule();
 
         if (app.Environment.IsDevelopment())
         {
