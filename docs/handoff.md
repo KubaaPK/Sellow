@@ -4,7 +4,7 @@
 
 ## Next working session
 
-1. The developer chose public visibility from the first push. The initial local commit on `main` contains all 15 Markdown files. Confirm the intended public commit email before publishing. Connect the fresh history to an empty remote and set up Issues, Projects and the v0.1.0 milestone. Preserve the previous GitHub repository.
+1. The rules protecting `main` and all fourteen GitHub labels were verified. The labels match the [issue forms](../.github/ISSUE_TEMPLATE/) and [workflow](development-workflow.md). Use the [pull request template](../.github/PULL_REQUEST_TEMPLATE.md) manually for the first PR from `chore/configure-issue-templates`. After merging, verify rendering, labels, project auto-add, initial status and milestone grouping with the first issue.
 2. Prepare the first focused development issue using the [workflow](development-workflow.md). Start with a reproducible repository setup and minimal CI checks. The first user-facing goal is [Identity and onboarding](mvp.md#identity-and-onboarding). Introduce only the Users module.
 3. Before frontend implementation, explore visual identity and the onboarding flow in Figma. Include recovery when the username is taken or profile creation is interrupted.
 

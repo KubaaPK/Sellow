@@ -4,6 +4,8 @@
 
 Use GitHub Issues for features, bugs and technical tasks. Organize releases with GitHub Milestones and track issues in GitHub Projects. Move work through Backlog → Ready → In Progress → In Review → Done. Use Blocked when progress depends on an unresolved issue. Start with one primary task in progress.
 
+Classify each issue with one `type:` label for its primary purpose and one or more `area:` labels for the parts of Sellow it touches. For example, profile onboarding can be a single `type: feature` issue covering `area: frontend` and `area: backend`.
+
 Give each significant issue a clear title, business context, scope, exclusions, testable acceptance criteria, technical considerations, failure cases, testing expectations and dependencies. Include a user story when it clarifies the outcome. Keep private learning notes separate.
 
 ### Definition of Ready
