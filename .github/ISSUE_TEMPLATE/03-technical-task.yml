@@ -1,0 +1,75 @@
+name: Technical task
+description: Plan infrastructure, maintenance, refactoring, testing or documentation work.
+
+body:
+  - type: textarea
+    id: context-and-motivation
+    attributes:
+      label: Context and motivation
+      description: What problem or risk makes this work necessary?
+      placeholder: Contributors can miss build failures when they only run the application locally.
+    validations:
+      required: true
+
+  - type: textarea
+    id: objective
+    attributes:
+      label: Objective
+      description: What should be possible once the work is complete?
+      placeholder: Reviewers can see the backend build result on each pull request.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: List the changes needed to achieve the objective.
+      placeholder: Restore dependencies and build the backend in GitHub Actions.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Identify related work that belongs in a separate issue.
+      placeholder: Publishing artifacts and deploying the application.
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: List observable outcomes as Markdown checklist items.
+      placeholder: |-
+        - [ ] A valid change passes the build check.
+        - [ ] A compilation error fails the check.
+    validations:
+      required: true
+
+  - type: textarea
+    id: technical-considerations
+    attributes:
+      label: Technical considerations
+      description: Describe relevant constraints, decisions or project conventions.
+
+  - type: textarea
+    id: risks-and-constraints
+    attributes:
+      label: Risks and constraints
+      description: What could go wrong, and how can we limit the impact?
+
+  - type: textarea
+    id: verification-strategy
+    attributes:
+      label: Verification strategy
+      description: How will you demonstrate that the acceptance criteria are met?
+      placeholder: Compare workflow results for a failing commit and its correction on a test branch.
+    validations:
+      required: true
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link prerequisites or blocking issues.

@@ -1,0 +1,93 @@
+name: Feature
+description: Propose a new feature or enhancement.
+labels: ["type: feature"]
+
+body:
+  - type: textarea
+    id: business-context
+    attributes:
+      label: Business context
+      description: Explain the problem and why it matters.
+      placeholder: Shoppers lose their search results when they open a listing and return to the results page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: user-story
+    attributes:
+      label: User story
+      description: Identify the user, their goal and why it matters to them.
+      placeholder: As a shopper, I want to return to my filtered results so I can compare listings.
+    validations:
+      required: false
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: Describe what the user should see or be able to do.
+      placeholder: When I use the browser's Back button, I see the same search term, filters and page.
+    validations:
+      required: true
+
+  - type: textarea
+    id: scope
+    attributes:
+      label: Scope
+      description: Which parts of the experience should this change cover?
+      placeholder: Restore the search term, selected filters and page number after viewing a listing.
+    validations:
+      required: true
+
+  - type: textarea
+    id: out-of-scope
+    attributes:
+      label: Out of scope
+      description: Identify related work that can be handled separately.
+      placeholder: Saving searches across devices and restoring the exact scroll position.
+
+  - type: textarea
+    id: acceptance-criteria
+    attributes:
+      label: Acceptance criteria
+      description: Write each observable outcome as a Markdown checklist item.
+      placeholder: |-
+        - [ ] Returning from a listing restores the search term and selected filters.
+        - [ ] Opening a listing from page 3 and going back returns the shopper to page 3.
+    validations:
+      required: true
+
+  - type: textarea
+    id: edge-cases
+    attributes:
+      label: Edge cases and failure scenarios
+      description: What could go wrong, and how should the user recover?
+      placeholder: What should happen if the last listing on page 3 disappears while the shopper is away?
+
+  - type: textarea
+    id: ui-ux
+    attributes:
+      label: UI/UX considerations
+      description: Describe interaction, accessibility or layout needs and link any relevant designs.
+      placeholder: Active filters should remain visible on narrow screens.
+
+  - type: textarea
+    id: technical-considerations
+    attributes:
+      label: Technical considerations
+      description: Note known constraints, trade-offs or open technical questions.
+      placeholder: Can the existing search URL represent all selected filters?
+
+  - type: textarea
+    id: testing-expectations
+    attributes:
+      label: Testing expectations
+      description: Identify scenarios that need automated coverage or manual verification.
+      placeholder: Exercise Back and Forward navigation with multiple filters applied on mobile and desktop.
+
+  - type: textarea
+    id: dependencies
+    attributes:
+      label: Dependencies
+      description: Link blocking issues, design decisions or external prerequisites.
+      placeholder: "Blocked by #42, which adds pagination to search results."

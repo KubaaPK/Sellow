@@ -1,0 +1,83 @@
+name: Bug report
+description: Report unexpected behavior and explain how to reproduce it.
+labels: ["type: bug"]
+
+body:
+  - type: markdown
+    attributes:
+      value: |-
+        **This report is public.** Remove personal data, passwords, tokens and cookies from text, logs and screenshots.
+        Do not disclose security vulnerabilities in a public issue.
+
+  - type: textarea
+    id: problem-description
+    attributes:
+      label: Problem description
+      description: What went wrong and where?
+      placeholder: The listing editor loses my changes after a failed save.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps-to-reproduce
+    attributes:
+      label: Steps to reproduce
+      description: Include the starting state and the actions that trigger the problem.
+      placeholder: |-
+        1. Open a listing you own.
+        2. Change the title and enter a negative price.
+        3. Select Save.
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected-behavior
+    attributes:
+      label: Expected behavior
+      description: What should happen?
+      placeholder: The editor flags the price and keeps the new title.
+    validations:
+      required: true
+
+  - type: textarea
+    id: actual-behavior
+    attributes:
+      label: Actual behavior
+      description: Describe what happened and include any relevant error message.
+      placeholder: The price error appears, but the title reverts to its previous value.
+    validations:
+      required: true
+
+  - type: textarea
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the Sellow version or commit, operating system and browser or API client version where known.
+      placeholder: Local development build, Windows 11, Firefox 140.
+    validations:
+      required: true
+
+  - type: input
+    id: frequency
+    attributes:
+      label: Frequency
+      description: How often does this happen?
+      placeholder: Three times in five attempts.
+
+  - type: textarea
+    id: user-impact
+    attributes:
+      label: User impact
+      description: Who is affected, and is there a workaround?
+
+  - type: textarea
+    id: screenshots-or-recordings
+    attributes:
+      label: Screenshots or recordings
+      description: Attach redacted images or video if they help demonstrate the problem.
+
+  - type: textarea
+    id: logs-and-additional-context
+    attributes:
+      label: Logs and additional context
+      description: Include only relevant, sanitized log excerpts or other clues.
