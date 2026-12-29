@@ -41,7 +41,11 @@ The first command should show a matching [.gitignore](.gitignore) rule for each 
 
 ### Pull request checks
 
-The [CI workflow](.github/workflows/ci.yml) runs **Verify .NET SDK** on pull requests targeting `main`. It reads the root `global.json` and prints the selected version on a Linux runner. Check the job log in the pull request's **Checks** tab. Application builds and tests will be added as the projects are created.
+GitHub Actions verifies pull requests targeting `main` by:
+
+- Resolving the .NET SDK using `global.json`.
+- Restoring backend dependencies.
+- Building the backend solution in Release configuration.
 
 ## Run the backend
 
@@ -69,10 +73,10 @@ the application.
 
 Send a GET request to `/health`.
 
-| Request | Expected response |
-| --- | --- |
+| Request       | Expected response       |
+| ------------- | ----------------------- |
 | `GET /health` | `200 OK` with `Healthy` |
-| `GET /` | `404 Not Found` |
+| `GET /`       | `404 Not Found`         |
 
 The health endpoint currently verifies application availability.
 External dependency checks will be introduced as infrastructure
@@ -85,11 +89,11 @@ or external services.
 
 ## Explore the project
 
-| Question | Start here |
-| --- | --- |
-| What will ship first? | [MVP and release roadmap](docs/mvp.md) |
-| What is the longer-term direction? | [Product vision](docs/product-vision.md) and [design](docs/design.md) |
-| Why these boundaries and tools? | [Architecture](docs/architecture/README.md), [priorities](docs/architecture/quality-attributes.md) and [technology decisions](docs/technology-stack.md) |
-| How are changes built and checked? | [Workflow](docs/development-workflow.md), [engineering standards](docs/engineering-standards.md) and [quality assurance](docs/quality-assurance.md) |
-| How will the demo run? | [Infrastructure and deployment](docs/infrastructure/deployment.md) |
-| How do we keep these notes current? | [Documentation conventions](docs/documentation.md) |
+| Question                            | Start here                                                                                                                                              |
+| ----------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| What will ship first?               | [MVP and release roadmap](docs/mvp.md)                                                                                                                  |
+| What is the longer-term direction?  | [Product vision](docs/product-vision.md) and [design](docs/design.md)                                                                                   |
+| Why these boundaries and tools?     | [Architecture](docs/architecture/README.md), [priorities](docs/architecture/quality-attributes.md) and [technology decisions](docs/technology-stack.md) |
+| How are changes built and checked?  | [Workflow](docs/development-workflow.md), [engineering standards](docs/engineering-standards.md) and [quality assurance](docs/quality-assurance.md)     |
+| How will the demo run?              | [Infrastructure and deployment](docs/infrastructure/deployment.md)                                                                                      |
+| How do we keep these notes current? | [Documentation conventions](docs/documentation.md)                                                                                                      |
