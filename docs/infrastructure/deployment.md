@@ -1,13 +1,21 @@
 # Infrastructure and deployment baseline
 
-The [CI workflow](../../.github/workflows/ci.yml) currently checks .NET SDK selection for pull requests targeting `main`. See the [local verification steps](../../README.md#verify-your-development-environment) to reproduce the check. The remaining CI and deployment capabilities below are planned.
+The [CI workflow](../../.github/workflows/ci.yml) verifies
+.NET SDK selection, restores backend dependencies and builds
+the backend solution in Release configuration for pull requests
+targeting `main`. The remaining CI and deployment capabilities
+below are planned.
 
-| Environment | Purpose |
-| --- | --- |
-| Local | Run the [native development tools](../technology-stack.md#development-environment) and PostgreSQL without Docker. Start supporting services only when needed. |
-| CI | Use GitHub Actions remote runners for [verification](../quality-assurance.md#verification-gates), disposable services and container builds. |
-| Demo | Public HTTPS deployment with fictional data, sandbox payments and simulated shipping. |
-| Staging and production | Add staging when justified. Real production operations are outside the current scope. |
+Shared backend build settings are defined in [Directory.Build.props](../../backend/Directory.Build.props). Compiler warnings are treated as errors by default.
+
+Automated tests will be introduced alongside the testing infrastructure.
+
+| Environment            | Purpose                                                                                                                                                       |
+| ---------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Local                  | Run the [native development tools](../technology-stack.md#development-environment) and PostgreSQL without Docker. Start supporting services only when needed. |
+| CI                     | Use GitHub Actions remote runners for [verification](../quality-assurance.md#verification-gates), disposable services and container builds.                   |
+| Demo                   | Public HTTPS deployment with fictional data, sandbox payments and simulated shipping.                                                                         |
+| Staging and production | Add staging when justified. Real production operations are outside the current scope.                                                                         |
 
 ## Delivery path
 
