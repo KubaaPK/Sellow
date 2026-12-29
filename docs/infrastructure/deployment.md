@@ -1,6 +1,6 @@
 # Infrastructure and deployment baseline
 
-This is the approved design. Deployment and CI are pending implementation.
+The [CI workflow](../../.github/workflows/ci.yml) currently checks .NET SDK selection for pull requests targeting `main`. See the [local verification steps](../../README.md#verify-your-development-environment) to reproduce the check. The remaining CI and deployment capabilities below are planned.
 
 | Environment | Purpose |
 | --- | --- |
