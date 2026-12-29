@@ -2,9 +2,41 @@
 
 Sellow is a marketplace for Poland designed to make it easy to publish an item, find the right offer and buy from multiple sellers in one checkout.
 
-**Status — Planning complete.** The current repository contains the design and engineering baseline. There is no runnable application or public demo yet. The [first release](docs/mvp.md#identity-and-onboarding) covers sign-in and personal profiles in Polish and English.
+**Status — Repository setup.** The repository contains design documents, shared development settings and an SDK check for pull requests. There is no runnable application or public demo yet. The [first release](docs/mvp.md#identity-and-onboarding) will cover sign-in and personal profiles in Polish and English.
 
 The planned stack combines a .NET 10 modular monolith, PostgreSQL and a Next.js frontend. Development and testing will run locally without Docker. The demo will use simulated payments and shipping.
+
+## Verify your development environment
+
+Install Git and the [.NET 10 SDK](https://dotnet.microsoft.com/en-us/download/dotnet/10.0). Choose SDK `10.0.401` or a newer stable patch in the `10.0.4xx` feature band. These checks require no Docker, database, Node.js or application secrets.
+
+From the repository root, run the following commands in PowerShell or a shell on Linux or macOS.
+
+```sh
+git --version
+dotnet --list-sdks
+dotnet --version
+dotnet --info
+```
+
+Check both the selected version and the configuration path. `dotnet --version` should report the highest compatible installed patch. The `global.json file` section of `dotnet --info` should point to this checkout's [global.json](global.json). A machine with one SDK can report the expected version even when the file is missing.
+
+If the path is missing or points elsewhere, check your working directory and the filename (`global.json` has no leading dot). If resolution fails, compare the installed SDKs with the [SDK policy](docs/technology-stack.md#net-tooling-and-dependency-management). A later feature band alone, such as `10.0.5xx`, does not satisfy this policy.
+
+### Check repository conventions
+
+Use an editor with [EditorConfig](.editorconfig) support enabled. The following commands inspect representative paths without creating files.
+
+```sh
+git check-ignore -v --no-index -- .env src/Api/bin/Debug/example.dll web/node_modules/react/index.js
+git check-attr text eol -- README.md example.cmd example.ps1
+```
+
+The first command should show a matching [.gitignore](.gitignore) rule for each path. The second should report LF for Markdown and PowerShell and CRLF for Windows batch scripts, as defined in [.gitattributes](.gitattributes).
+
+### Pull request checks
+
+The [CI workflow](.github/workflows/ci.yml) runs **Verify .NET SDK** on pull requests targeting `main`. It reads the root `global.json` and prints the selected version on a Linux runner. Check the job log in the pull request's **Checks** tab. Application builds and tests will be added as the projects are created.
 
 ## Explore the project
 
