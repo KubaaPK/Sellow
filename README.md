@@ -2,7 +2,12 @@
 
 Sellow is a marketplace for Poland designed to make it easy to publish an item, find the right offer and buy from multiple sellers in one checkout.
 
-**Status — Repository setup.** The repository contains design documents, shared development settings and an SDK check for pull requests. There is no runnable application or public demo yet. The [first release](docs/mvp.md#identity-and-onboarding) will cover sign-in and personal profiles in Polish and English.
+**Status — Backend initialization.** The ASP.NET Core application
+host is operational and exposes a health endpoint. Business
+functionality and frontend development have not started yet.
+
+The [first release](docs/mvp.md#identity-and-onboarding) will
+cover sign-in and personal profiles in Polish and English.
 
 The planned stack combines a .NET 10 modular monolith, PostgreSQL and a Next.js frontend. Development and testing will run locally without Docker. The demo will use simulated payments and shipping.
 
@@ -37,6 +42,46 @@ The first command should show a matching [.gitignore](.gitignore) rule for each 
 ### Pull request checks
 
 The [CI workflow](.github/workflows/ci.yml) runs **Verify .NET SDK** on pull requests targeting `main`. It reads the root `global.json` and prints the selected version on a Linux runner. Check the job log in the pull request's **Checks** tab. Application builds and tests will be added as the projects are created.
+
+## Run the backend
+
+The backend uses ASP.NET Core on .NET 10. Run the following
+commands from the repository root.
+
+### Restore and build
+
+```sh
+dotnet restore backend/Sellow.slnx
+dotnet build backend/Sellow.slnx --no-restore
+```
+
+### Start the application
+
+```sh
+dotnet run --project backend/src/Sellow.Api --no-build
+```
+
+The application logs its listening addresses during startup.
+Use the HTTP address displayed in the terminal to verify
+the application.
+
+### Verify application health
+
+Send a GET request to `/health`.
+
+| Request | Expected response |
+| --- | --- |
+| `GET /health` | `200 OK` with `Healthy` |
+| `GET /` | `404 Not Found` |
+
+The health endpoint currently verifies application availability.
+External dependency checks will be introduced as infrastructure
+dependencies are added.
+
+Stop the application with `Ctrl+C`.
+
+The current backend requires no database, Docker installation
+or external services.
 
 ## Explore the project
 
