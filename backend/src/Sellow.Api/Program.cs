@@ -1,5 +1,3 @@
-#warning Controlled CI failure experiment
-
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddHealthChecks();
