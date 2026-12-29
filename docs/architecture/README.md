@@ -6,17 +6,17 @@ The backend starts as a [modular monolith](decisions/0001-modular-monolith.md) w
 
 Introduce modules as the [release roadmap](../mvp.md) requires them. Start with Users for Identity. Revisit these boundaries as business rules emerge.
 
-| Module | Responsibility |
-| --- | --- |
-| Users | Onboarding, profiles and account management |
-| Catalog | Products, categories, attributes and variants |
-| Listings | Seller offers and publication |
-| Inventory | Stock and reservations |
-| Shopping | Shopping carts |
-| Ordering | Checkout, order history and purchase coordination |
-| Payments | Payment lifecycle and refunds |
-| Shipping | Shipments and delivery |
-| Notifications | Transactional communication |
+| Module        | Responsibility                                    |
+| ------------- | ------------------------------------------------- |
+| Users         | Onboarding, profiles and account management       |
+| Catalog       | Products, categories, attributes and variants     |
+| Listings      | Seller offers and publication                     |
+| Inventory     | Stock and reservations                            |
+| Shopping      | Shopping carts                                    |
+| Ordering      | Checkout, order history and purchase coordination |
+| Payments      | Payment lifecycle and refunds                     |
+| Shipping      | Shipments and delivery                            |
+| Notifications | Transactional communication                       |
 
 ## Feature design
 
@@ -39,3 +39,7 @@ Prefer local transactions. Coordinate transactions across modules when a busines
 The preliminary layout places the hosts under `src/Sellow.Api` and `src/Sellow.Web`, business modules under `src/Modules` and justified shared code under `src/Shared`. Group backend tests under `tests/Architecture`, `tests/Integration` and `tests/Modules` as needed. Refine project and assembly boundaries with the first slice.
 
 Use compiler boundaries first and architecture tests for gaps. Review boundaries with each feature. Record significant decisions and intentional exceptions in [architecture decision records](decisions/).
+
+- [ADR 0001 — Modular Monolith](decisions/0001-modular-monolith.md)
+
+- [ADR 0002 — Module project boundaries and application composition](decisions/0002-module-project-boundaries.md)
